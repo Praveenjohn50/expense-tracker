@@ -10,3 +10,5 @@ h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.05; font-weight: 80
 .band ul + p { margin-top: 1rem; }
 .three, .two { display: grid; gap: 1.5rem; } .three p, .two p { color: var(--muted); } .band { background: var(--surface); border-radius: 18px; padding: clamp(1.25rem, 4vw, 2.5rem); } ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
 @media (min-width: 800px) { .hero { grid-template-columns: 1.1fr 1fr; } .three { grid-template-columns: repeat(3, 1fr); } .two { grid-template-columns: 1fr 1fr; } }
+footer { display: grid; gap: .5rem; } .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; } .legal a { padding: .4rem 0; } header a { color: var(--act); }
+main.doc { display: block; max-width: 44rem; margin-inline: auto; } .doc h1 { font-size: clamp(2rem, 5vw, 2.75rem); } .doc h2 { font-size: 1.3125rem; margin: 2.25rem 0 .625rem; } .doc p + p, .doc ul + p, .doc p + ul { margin-top: .75rem; } .doc .date { color: var(--muted); margin-top: .5rem; } .doc .date + p { margin-top: 1.5rem; } .doc a { overflow-wrap: anywhere; }

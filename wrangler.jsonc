@@ -10,5 +10,7 @@
   // One private database per family.
   "durable_objects": { "bindings": [{ "name": "FAMILY", "class_name": "Family" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family"] }],
-  "vars": { "ADMIN_EMAILS": "praveenjohn50@gmail.com", "TRIAL_DAYS": "30" }
+  // Confirmation codes. Works once the subdomain is set up under Email Service > Email Sending in Cloudflare.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["no-reply@expensetracker.tivlin.com"] }],
+  "vars": { "ADMIN_EMAILS": "praveenjohn50@gmail.com", "TRIAL_DAYS": "30", "MAIL_FROM": "no-reply@expensetracker.tivlin.com", "MAIL_REPLY": "praveenjohnmiller@tivlin.com" }
 }
