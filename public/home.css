@@ -12,3 +12,5 @@ h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.05; font-weight: 80
 @media (min-width: 800px) { .hero { grid-template-columns: 1.1fr 1fr; } .three { grid-template-columns: repeat(3, 1fr); } .two { grid-template-columns: 1fr 1fr; } }
 footer { display: grid; gap: .5rem; } .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; } .legal a { padding: .4rem 0; } header a { color: var(--act); }
 main.doc { display: block; max-width: 44rem; margin-inline: auto; } .doc h1 { font-size: clamp(2rem, 5vw, 2.75rem); } .doc h2 { font-size: 1.3125rem; margin: 2.25rem 0 .625rem; } .doc p + p, .doc ul + p, .doc p + ul { margin-top: .75rem; } .doc .date { color: var(--muted); margin-top: .5rem; } .doc .date + p { margin-top: 1.5rem; } .doc a { overflow-wrap: anywhere; }
+
+.beta { display: inline-block; background: #fdf0dc; color: #8a4b00; border: 1px solid currentColor; border-radius: 6px; padding: 0 .45rem; font-size: .875rem; font-weight: 700; line-height: 1.6; vertical-align: middle; } header .beta { margin-left: .5rem; } .betabar { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; color: var(--muted); } .hero .text { font-weight: 600; }

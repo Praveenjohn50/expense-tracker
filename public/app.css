@@ -133,3 +133,4 @@ button.line { width: 100%; border: 0; background: none; text-align: left; min-he
 .row > .seg { flex: 1 1 200px; } .curseg { flex: none; width: 130px; margin: 0; } nav.tabs { grid-template-columns: repeat(5, 1fr); } .set > section { background: var(--surface); border-radius: 12px; padding: 1rem; } .set { display: grid; gap: 1.25rem; align-items: start; }
 @media (min-width: 1100px) { .set { grid-template-columns: 1fr 1fr; } }
 .agree { align-items: flex-start; } .agree a, .set a { color: var(--act); } .agree input { margin-top: .1em; }
+.beta { display: inline-block; background: var(--warn-bg); color: var(--warn); border: 1px solid currentColor; border-radius: 6px; padding: 0 .4rem; font-size: .8125rem; font-weight: 700; line-height: 1.5; letter-spacing: 0; vertical-align: middle; } .betaline { color: var(--muted); font-size: .9375rem; }
