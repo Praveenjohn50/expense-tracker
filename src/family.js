@@ -3,13 +3,14 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Bad, need, str, isId, isDate, int } from './util.js';
 
-const CUR = /^[A-Z]{3}$/, flag = v => v ? 1 : 0, id = r => { need(r && isId(r.id), 'A row has no id.'); return r.id; };
+// This version is for accounts in India only: every account, budget and setting is in rupees.
+const CUR = /^INR$/, ONLY = 'Only accounts in India, in rupees, can be added for now.', flag = v => v ? 1 : 0, id = r => { need(r && isId(r.id), 'A row has no id.'); return r.id; };
 const T = {
   tx: { cols: ['id', 'account', 'date', 'booked', 'text', 'amount', 'balance', 'category', 'essential', 'recurring', 'who', 'note', 'src', 'import_id'], row: r => { need(isId(r.account) && isDate(r.date) && (r.booked == null || isDate(r.booked)), 'A row has a date or account that cannot be read.'); return { id: id(r), account: r.account, date: r.date, booked: r.booked ?? null, text: str(r.text, 200) || 'No text', amount: int(r.amount), balance: r.balance == null ? null : int(r.balance), category: str(r.category, 40), essential: flag(r.essential), recurring: flag(r.recurring), who: isId(r.who) ? r.who : null, note: str(r.note, 300), src: str(r.src, 260), import_id: isId(r.import_id) ? r.import_id : null }; } },
-  accounts: { cols: ['id', 'name', 'currency', 'who', 'digits', 'layout'], row: r => { need(CUR.test(r.currency), 'Pick a currency.'); need(r.digits == null || /^\d{4}$/.test(r.digits), 'Only the last four digits are kept.'); return { id: id(r), name: str(r.name, 60) || 'Account', currency: r.currency, who: isId(r.who) ? r.who : null, digits: r.digits ?? null, layout: str(r.layout, 1000) }; } },
+  accounts: { cols: ['id', 'name', 'currency', 'who', 'digits', 'layout'], row: r => { need(CUR.test(r.currency), ONLY); need(r.digits == null || /^\d{4}$/.test(r.digits), 'Only the last four digits are kept.'); return { id: id(r), name: str(r.name, 60) || 'Account', currency: r.currency, who: isId(r.who) ? r.who : null, digits: r.digits ?? null, layout: str(r.layout, 1000) }; } },
   people: { cols: ['id', 'name', 'seq'], row: r => ({ id: id(r), name: str(r.name, 40) || 'Person', seq: int(r.seq || 0) }) },
   cats: { cols: ['id', 'name', 'grp'], row: r => { need(['spend', 'save'].includes(r.grp), 'Unknown kind of category.'); return { id: id(r), name: str(r.name, 40) || 'Category', grp: r.grp }; } },
-  budgets: { cols: ['id', 'category', 'currency', 'amount'], row: r => { need(CUR.test(r.currency) && int(r.amount) >= 0, 'The budget is not a number.'); return { id: id(r), category: str(r.category, 40), currency: r.currency, amount: r.amount }; } },
+  budgets: { cols: ['id', 'category', 'currency', 'amount'], row: r => { need(CUR.test(r.currency), ONLY); need(int(r.amount) >= 0, 'The budget is not a number.'); return { id: id(r), category: str(r.category, 40), currency: r.currency, amount: r.amount }; } },
   rules: { cols: ['id', 'category', 'essential', 'recurring'], row: r => { need(str(r.id, 80), 'The rule needs a shop.'); return { id: str(r.id, 80), category: str(r.category, 40), essential: flag(r.essential), recurring: flag(r.recurring) }; } }
 };
 const LIMIT = 60000;
@@ -42,7 +43,7 @@ export class Family extends DurableObject {
 }
 const list = (v, max) => { need(Array.isArray(v) && v.length <= max, 'Too many rows in one go.'); return v; }, table = t => { need(Object.hasOwn(T, t), 'Unknown list.'); return t; };
 const setting = (f, k, v) => f.sql.exec('INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, JSON.stringify(v));
-const SET = { startDay: v => Number.isInteger(v) && v >= 1 && v <= 28, country: v => ['IN', 'SE', 'both', 'other'].includes(v), currency: v => CUR.test(v), goal: v => Number.isSafeInteger(v) && v >= 0 };
+const SET = { startDay: v => Number.isInteger(v) && v >= 1 && v <= 28, country: v => v === 'IN', currency: v => CUR.test(v), goal: v => Number.isSafeInteger(v) && v >= 0 };
 const OPS = {
   start(f, a, by) { for (const [k, v] of Object.entries(a.settings || {})) if (SET[k]?.(v)) setting(f, k, v); f.put('people', list(a.people || [], 8), by); },
   data(f) {

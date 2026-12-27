@@ -43,7 +43,7 @@ const open = {
   'POST /api/signup': async ({ db, env, body, ip }) => {
     await throttle(db, 'signup:' + ip, 10, 60);
     const fid = rand(16), u = await newUser(db, body, fid, 1), now = Date.now(), people = (Array.isArray(body.people) ? body.people : []).map(n => str(String(n).trim(), 40)).filter(Boolean).slice(0, 8);
-    const r = await family(env, fid).call('start', { settings: { country: body.country, currency: body.currency, startDay: body.startDay }, people: [u.name, ...people].map((name, seq) => ({ id: 'p' + rand(4), name, seq })) }, u.name); if (r.error) throw new Bad(r.error, r.status);
+    const r = await family(env, fid).call('start', { settings: { country: 'IN', currency: 'INR', startDay: body.startDay }, people: [u.name, ...people].map((name, seq) => ({ id: 'p' + rand(4), name, seq })) }, u.name); if (r.error) throw new Bad(r.error, r.status);
     await db.batch([db.prepare('INSERT INTO families (id, created_at, trial_ends) VALUES (?, ?, ?)').bind(fid, now, now + Number(env.TRIAL_DAYS || 30) * DAY), u.insert]);
     return signIn(db, u.id, { recovery: u.rec });
   },

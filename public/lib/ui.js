@@ -15,7 +15,7 @@ export const $ = s => document.querySelector(s);
 const nfs = {}, locale = { SEK: 'sv-SE', INR: 'en-IN', EUR: 'de-DE', GBP: 'en-GB', NOK: 'nb-NO', DKK: 'da-DK' };
 const fmt = (cur, d) => nfs[cur + d] ||= new Intl.NumberFormat(locale[cur] || 'en-US', { style: 'currency', currency: cur, minimumFractionDigits: d, maximumFractionDigits: d });
 export const money = (v, cur) => fmt(cur, 0).format(Math.round(v / 100) || 0), money2 = (v, cur) => fmt(cur, 2).format(v / 100);
-const short = v => { const n = v / 100, a = Math.abs(n); return a >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : a >= 1000 ? +(n / 1000).toFixed(1) + 'k' : String(Math.round(n)); };
+const short = v => { const n = v / 100, a = Math.abs(n); return a >= 1e7 ? +(n / 1e7).toFixed(1) + 'Cr' : a >= 1e5 ? +(n / 1e5).toFixed(1) + 'L' : a >= 1000 ? +(n / 1000).toFixed(1) + 'k' : String(Math.round(n)); };
 const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const monthName = c => `${M[c.slice(5) - 1]} ${c.slice(0, 4)}`, monthShort = c => M[c.slice(5) - 1].slice(0, 3);
 export const dayName = iso => iso ? `${Number(iso.slice(8))} ${M[iso.slice(5, 7) - 1].slice(0, 3)}` : 'No date';

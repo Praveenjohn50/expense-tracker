@@ -1,7 +1,7 @@
-// Amounts are whole cents, öre or paise until they are shown. Money out is below zero.
+// Amounts are whole paise until they are shown. Money out is below zero.
 export const CATS = [['House', 'Housing', 'spend', 1], ['Travel', 'Travel', 'spend', 0], ['Grocery', 'Groceries', 'spend', 1], ['Shopping', 'Shopping', 'spend', 0], ['Eatout', 'Eating out', 'spend', 0], ['Transport', 'Car and transport', 'spend', 1], ['Bills', 'Bills and phone', 'spend', 1], ['Health', 'Health', 'spend', 1],
-  ['Subs', 'Streaming and apps', 'spend', 0], ['Children', 'Children', 'spend', 1], ['Loan', 'Loan payments', 'spend', 1], ['Insurance', 'Insurance', 'spend', 1], ['Fun', 'Leisure', 'spend', 0], ['Gifts', 'Gifts and family', 'spend', 0], ['Cash', 'Cash withdrawals', 'spend', 0], ['Fees', 'Bank charges', 'spend', 0], ['Tax', 'Tax', 'spend', 1], ['Other', 'Other', 'spend', 0],
-  ['Savings', 'Savings', 'save', 1], ['Invest', 'Investments', 'save', 1], ['Home', 'Sent to another country', 'sent', 0],
+  ['Subs', 'Streaming and apps', 'spend', 0], ['Children', 'Children', 'spend', 1], ['Loan', 'Loan payments', 'spend', 1], ['Insurance', 'Insurance', 'spend', 1], ['Fun', 'Leisure', 'spend', 0], ['Gifts', 'Gifts', 'spend', 0], ['Cash', 'Cash withdrawals', 'spend', 0], ['Fees', 'Bank charges', 'spend', 0], ['Tax', 'Tax', 'spend', 1], ['Other', 'Other', 'spend', 0],
+  ['Savings', 'Savings', 'save', 1], ['Invest', 'Investments', 'save', 1], ['Home', 'Sent to family', 'sent', 0],
   ['Salary', 'Salary', 'in', 0], ['Benefit', 'Benefits and allowances', 'in', 0], ['Interest', 'Interest', 'in', 0], ['OtherIn', 'Other income', 'in', 0], ['Own', 'Between own accounts', 'own', 0]].map(([id, name, grp, essential]) => ({ id, name, grp, essential }));
 // Eight categories have a colour of their own, in an order that keeps neighbours apart for colour-blind eyes.
 export const HUES = ['House', 'Travel', 'Grocery', 'Shopping', 'Eatout', 'Transport', 'Bills', 'Health'];
